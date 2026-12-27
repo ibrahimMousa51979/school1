@@ -1,0 +1,1 @@
+ضع هنا صور الواجهة بهذه الأسماء:\r\nstudent-boy.jpg\r\nstudent-girl.jpg\r\n\r\nتوضع الصور داخل هذا المجلد: School\frontend\public\school\r\nبعدها ستظهر تلقائيًا في واجهة المدرسة.\r\n

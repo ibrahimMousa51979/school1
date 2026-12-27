@@ -1,0 +1,10 @@
+{
+  "success": "Opération réussie",
+  "notFound": "Enregistrement introuvable",
+  "unauthorized": "Accès non autorisé, veuillez vous connecter",
+  "forbidden": "Vous n'avez pas la permission d'effectuer cette action",
+  "leaveSubmitted": "Demande de congé soumise avec succès",
+  "checkedIn": "Pointage d'entrée réussi",
+  "checkedOut": "Pointage de sortie réussi",
+  "langUpdated": "Langue préférée mise à jour avec succès"
+}

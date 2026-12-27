@@ -1,0 +1,45 @@
+# Render Blueprint - Al Rawda School backend (free web service)
+# In Render: New + -> Blueprint -> choose this GitHub repo.
+# Render reads this file automatically. Fill the secret values when asked.
+services:
+  - type: web
+    name: alrawda-school-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: OTP_LENGTH
+        value: "6"
+      # Paste the MongoDB Atlas connection string (starts with mongodb+srv://)
+      - key: DB_URI
+        sync: false
+      # Render generates a long random secret for you
+      - key: JWT_SECRET
+        generateValue: true
+      # Your Vercel frontend address, e.g. https://alrawda-school.vercel.app
+      # (no trailing slash). Update it after deploying the frontend.
+      - key: FRONTEND_URL
+        sync: false
+      # Optional email OTP (Resend or SMTP) - fill later if you want
+      - key: RESEND_API_KEY
+        sync: false
+      - key: PASSWORD_RESET_FROM
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false

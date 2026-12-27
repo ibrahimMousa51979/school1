@@ -1,0 +1,10 @@
+{
+  "success": "Operation completed successfully",
+  "notFound": "Record not found",
+  "unauthorized": "Unauthorized access, please login",
+  "forbidden": "You do not have permission to perform this action",
+  "leaveSubmitted": "Leave request submitted successfully",
+  "checkedIn": "Checked in successfully",
+  "checkedOut": "Checked out successfully",
+  "langUpdated": "Preferred language updated successfully"
+}

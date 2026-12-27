@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="800" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#c9e8fa"/><stop offset="1" stop-color="#f8f4df"/></linearGradient>
+    <linearGradient id="wall" x1="800" y1="155" x2="800" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#e8d7bb"/></linearGradient>
+    <linearGradient id="grass" x1="800" y1="350" x2="800" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#9dcc88"/><stop offset="1" stop-color="#48865c"/></linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v500H0z"/><circle cx="1320" cy="92" r="46" fill="#fff5bd"/>
+  <path fill="#b9d9b1" d="M0 329c178-78 310-55 483 9 183 67 318-56 503-27 190 30 328 2 614-70v259H0z"/>
+  <path fill="url(#grass)" d="M0 383c223-53 372-5 558 12 247 23 422-44 643-22 145 14 271 50 399 19v108H0z"/>
+  <path fill="url(#wall)" stroke="#a67948" stroke-width="8" d="M470 212h660v220H470z"/>
+  <path fill="#b8794d" stroke="#895638" stroke-width="8" d="m430 220 370-166 370 166H430Z"/>
+  <path fill="#f8f2e5" stroke="#a67948" stroke-width="7" d="M748 92h104v83H748z"/><path fill="#6ca3bd" d="M772 108h56v67h-56z"/>
+  <path fill="#73503e" d="M746 306h108v126H746z"/><circle cx="832" cy="369" r="5" fill="#f1d28b"/>
+  <g fill="#8dc2d5" stroke="#a67948" stroke-width="7"><path d="M518 264h94v74h-94z"/><path d="M988 264h94v74h-94z"/><path d="M518 365h94v44h-94z"/><path d="M988 365h94v44h-94z"/></g>
+  <path stroke="#fff" stroke-width="5" d="M565 264v74m-47-37h94m423-37v74m-47-37h94m-423 27v44m-47-22h94m423-22v44m-47-22h94"/>
+  <path fill="#d7b98f" d="M689 432h222l120 68H569z"/><g fill="#53825c"><circle cx="393" cy="374" r="48"/><circle cx="1207" cy="376" r="52"/><circle cx="335" cy="407" r="30"/><circle cx="1275" cy="406" r="35"/></g>
+  <path fill="#faf7ec" d="M380 189h70v95h-70z"/><path fill="#6ca3bd" d="M398 208h34v76h-34z"/><path fill="#a67948" d="M364 188h102l-51-58-51 58Z"/>
+</svg>
