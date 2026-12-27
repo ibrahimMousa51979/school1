@@ -207,7 +207,7 @@ export const sendMessage = async (req, res) => {
       lastMessageAt: new Date(),
     });
 
-    return res.status(201).json({ message: "Message sent.", message });
+    return res.status(201).json({ ok: true, message });
   } catch (error) {
     return handleError(res, error, "Unable to send message.");
   }

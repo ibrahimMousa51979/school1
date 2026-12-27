@@ -19,6 +19,7 @@ export default function ChatRoom({ currentUser }) {
   const lang = String(localStorage.getItem("school_lang") || "ar").toLowerCase().startsWith("ar") ? "ar" : "en";
   const me = currentUser?._id || currentUser?.id || "";
   const socketRef = useRef(null);
+  const socketConnectedRef = useRef(false);
   const selectedRoomRef = useRef(null);
   const messagesEndRef = useRef(null);
 
@@ -31,8 +32,13 @@ export default function ChatRoom({ currentUser }) {
     const socket = io(socketURL, {
       auth: { token },
       transports: ["websocket", "polling"],
+      reconnectionAttempts: 3,
+      timeout: 5000,
     });
     socketRef.current = socket;
+    socket.on("connect", () => { socketConnectedRef.current = true; });
+    socket.on("disconnect", () => { socketConnectedRef.current = false; });
+    socket.on("connect_error", () => { socketConnectedRef.current = false; });
 
     socket.on("new_message", (data) => {
       if (!active) return;
@@ -91,30 +97,59 @@ export default function ChatRoom({ currentUser }) {
 
   useEffect(() => {
     selectedRoomRef.current = selectedRoom;
-    if (selectedRoom) {
-      void loadMessages(String(selectedRoom._id));
-      socketRef.current?.emit("join_room", String(selectedRoom._id));
-      socketRef.current?.emit("mark_read", String(selectedRoom._id));
+    if (!selectedRoom) return;
+    const roomId = String(selectedRoom._id);
+    void loadMessages(roomId);
+    if (socketConnectedRef.current) {
+      socketRef.current?.emit("join_room", roomId);
+      socketRef.current?.emit("mark_read", roomId);
+    } else {
+      api.post(`/school/chat/rooms/${roomId}/read`).catch(() => {});
     }
+    // Poll every 4s when Socket.io is unavailable (e.g. Vercel serverless)
+    const poll = setInterval(() => {
+      if (!socketConnectedRef.current) {
+        api.get(`/school/chat/rooms/${roomId}/messages`)
+          .then((res) => { setMessages(res.data.messages || []); })
+          .catch(() => {});
+      }
+    }, 4000);
+    return () => clearInterval(poll);
   }, [selectedRoom, loadMessages]);
 
   const sendMessage = async (e) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    const content = input.trim();
+    if (!content) return;
     if (!selectedRoom) return setError(lang === "ar" ? "اختر محادثة أو ابدأ محادثة أولاً." : "Please select or start a chat first.");
+    const roomId = String(selectedRoom._id);
     setSending(true);
     setError("");
     try {
       setInput("");
-      socketRef.current?.emit("send_message", {
-        roomId: String(selectedRoom._id),
-        content: input.trim(),
-        messageType: "text",
-      });
-      socketRef.current?.emit("mark_read", String(selectedRoom._id));
+      if (socketConnectedRef.current) {
+        socketRef.current?.emit("send_message", {
+          roomId,
+          content,
+          messageType: "text",
+        });
+        socketRef.current?.emit("mark_read", roomId);
+      } else {
+        const res = await api.post(`/school/chat/rooms/${roomId}/messages`, {
+          content,
+          messageType: "text",
+        });
+        const msg = res.data?.message;
+        if (msg && msg._id) {
+          setMessages((prev) => (prev.some((m) => String(m._id) === String(msg._id)) ? prev : [...prev, msg]));
+          setRooms((prev) => prev.map((r) => (String(r._id) === roomId ? { ...r, lastMessageAt: msg.createdAt } : r)));
+        }
+        api.post(`/school/chat/rooms/${roomId}/read`).catch(() => {});
+      }
       scrollToBottom();
     } catch (err) {
-      setError(err.response?.data?.message || (lang === "ar" ? "فشل إرسال الرسالة." : "Failed to send message."))
+      setInput(content);
+      setError(err.response?.data?.message || (lang === "ar" ? "فشل إرسال الرسالة." : "Failed to send message."));
     } finally {
       setSending(false);
     }
