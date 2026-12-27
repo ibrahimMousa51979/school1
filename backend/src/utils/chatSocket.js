@@ -11,9 +11,13 @@ let ioInstance = null;
 export function initChatSocket(httpServer) {
   if (ioInstance) return ioInstance;
 
+  const configuredOrigins = [
+    ...(process.env.FRONTEND_URL || "").split(","),
+    ...(process.env.APP_URL || "").split(","),
+  ].map((s) => s.trim()).filter(Boolean);
   const io = new Server(httpServer, {
     cors: {
-      origin: (process.env.FRONTEND_URL || "http://localhost:5174").split(",").map((s) => s.trim()).filter(Boolean),
+      origin: configuredOrigins.length && process.env.NODE_ENV === "production" ? configuredOrigins : true,
       methods: ["GET", "POST"],
       credentials: true,
     },

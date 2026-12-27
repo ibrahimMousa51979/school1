@@ -1,4 +1,4 @@
-﻿import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 import { userModel } from "../../../models/user/user.model.js";
 import { schoolStageModel } from "../../../models/school/schoolStage.model.js";

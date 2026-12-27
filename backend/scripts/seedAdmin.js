@@ -1,5 +1,5 @@
 import "dotenv/config";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 import { dbConnection } from "../DB/dbConnection.js";
 import { userModel } from "../models/user/user.model.js";

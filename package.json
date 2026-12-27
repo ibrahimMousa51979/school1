@@ -1,0 +1,20 @@
+{
+  "name": "alrawda-school-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run build:frontend && node backend/index.js",
+    "build": "npm run build:frontend",
+    "build:frontend": "npm run build --workspace=alrawda-school-frontend",
+    "start": "node backend/index.js",
+    "lint": "npm run lint --workspace=alrawda-school-frontend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
